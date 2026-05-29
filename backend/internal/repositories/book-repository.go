@@ -6,20 +6,13 @@ import (
 	"log/slog"
 )
 
-type BookRepository interface {
-	CreateBook(book *models.Book) error
-	GetBookById(id uint) (*models.Book, error)
-	GetAllBooks() ([]models.Book, error)
-	UpdateBook(book *models.Book) error
-	DeleteBook(id uint) error
-	GetHomeBooks() ([]models.Book, []models.Book, error)
-}
+
 
 type bookRepository struct {
 	db *gorm.DB
 }
 
-func NewBookRepository(db *gorm.DB) BookRepository {
+func NewBookRepository(db *gorm.DB) models.BookRepository {
 	return &bookRepository{db}
 }
 

@@ -2,14 +2,13 @@ package services
 
 import (
 	"github.com/manjurulhoque/book-store/backend/internal/models"
-	"github.com/manjurulhoque/book-store/backend/internal/repositories"
 )
 
 type BookService struct {
-	bookRepo repositories.BookRepository
+	bookRepo models.BookRepository
 }
 
-func NewBookService(repo repositories.BookRepository) *BookService {
+func NewBookService(repo models.BookRepository) *BookService {
 	return &BookService{bookRepo: repo}
 }
 

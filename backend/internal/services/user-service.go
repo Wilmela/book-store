@@ -3,12 +3,12 @@ package services
 import (
 	"errors"
 	"fmt"
+	"time"
+
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 	"github.com/manjurulhoque/book-store/backend/internal/models"
-	"github.com/manjurulhoque/book-store/backend/internal/repositories"
 	"golang.org/x/crypto/bcrypt"
-	"time"
 )
 
 type UserService interface {
@@ -29,10 +29,10 @@ type JWTCustomClaims struct {
 }
 
 type userService struct {
-	userRepo repositories.UserRepository
+	userRepo models.UserRepository
 }
 
-func NewUserService(repo repositories.UserRepository) UserService {
+func NewUserService(repo models.UserRepository) UserService {
 	return &userService{userRepo: repo}
 }
 
@@ -153,7 +153,6 @@ func (s *userService) VerifyToken(tokenString string) (*JWTCustomClaims, error) 
 	token, err := jwt.ParseWithClaims(tokenString, &JWTCustomClaims{}, func(token *jwt.Token) (interface{}, error) {
 		return jwtSecret, nil
 	})
-
 	if err != nil {
 		return nil, err
 	}

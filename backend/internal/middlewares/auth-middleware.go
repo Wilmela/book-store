@@ -1,13 +1,14 @@
 package middlewares
 
 import (
+	"log/slog"
+	"net/http"
+	"strings"
+
 	"github.com/gin-gonic/gin"
 	"github.com/manjurulhoque/book-store/backend/internal/repositories"
 	"github.com/manjurulhoque/book-store/backend/internal/services"
 	"github.com/manjurulhoque/book-store/backend/pkg/db"
-	"log/slog"
-	"net/http"
-	"strings"
 )
 
 func AuthMiddleware() gin.HandlerFunc {
@@ -33,14 +34,6 @@ func AuthMiddleware() gin.HandlerFunc {
 		userService := services.NewUserService(userRepo)
 
 		claims, err := userService.VerifyToken(bearerToken)
-		if err != nil {
-			c.JSON(http.StatusUnauthorized, gin.H{
-				"error": err.Error(),
-			})
-			c.Abort()
-			return
-		}
-
 		if err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{
 				"error": err.Error(),

@@ -9,3 +9,9 @@ type User struct {
 	Password string `json:"-" gorm:"not null"`
 	IsAdmin  bool   `json:"is_admin"`
 }
+
+type UserRepository interface {
+	CreateUser(user *User) error
+	GetUserById(id uint) (*User, error)
+	GetUserByEmail(email string) (*User, error)
+}

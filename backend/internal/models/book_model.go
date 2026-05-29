@@ -1,8 +1,9 @@
 package models
 
 import (
-	"gorm.io/gorm"
 	"time"
+
+	"gorm.io/gorm"
 )
 
 type BaseModel struct {
@@ -22,5 +23,14 @@ type Book struct {
 	OldPrice    float64 `json:"old_price" gorm:"not null"`
 	NewPrice    float64 `json:"new_price" gorm:"not null"`
 
-	//Orders []Order `gorm:"many2many:order_books;"` // many-to-many relationship
+	// Orders []Order `gorm:"many2many:order_books;"` // many-to-many relationship
+}
+
+type BookRepository interface {
+	CreateBook(book *Book) error
+	GetBookById(id uint) (*Book, error)
+	GetAllBooks() ([]Book, error)
+	UpdateBook(book *Book) error
+	DeleteBook(id uint) error
+	GetHomeBooks() ([]Book, []Book, error)
 }

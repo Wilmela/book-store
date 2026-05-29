@@ -5,21 +5,11 @@ import (
 	"gorm.io/gorm"
 )
 
-type OrderRepository interface {
-	CreateOrder(order *models.Order) (uint, error)
-	GetOrderById(id uint) (*models.Order, error)
-	GetAllOrders() ([]models.Order, error)
-	UpdateOrder(order *models.Order) error
-	DeleteOrder(id uint) error
-	CreateOrderBook(uint, uint) error
-	GetOrdersForUser(uint) ([]models.Order, error)
-}
-
 type orderRepository struct {
 	db *gorm.DB
 }
 
-func NewOrderRepository(db *gorm.DB) OrderRepository {
+func NewOrderRepository(db *gorm.DB) models.OrderRepository {
 	return &orderRepository{db}
 }
 

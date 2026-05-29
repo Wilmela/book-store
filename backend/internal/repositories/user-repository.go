@@ -5,17 +5,11 @@ import (
 	"gorm.io/gorm"
 )
 
-type UserRepository interface {
-	CreateUser(user *models.User) error
-	GetUserById(id uint) (*models.User, error)
-	GetUserByEmail(email string) (*models.User, error)
-}
-
 type userRepository struct {
 	db *gorm.DB
 }
 
-func NewUserRepository(db *gorm.DB) UserRepository {
+func NewUserRepository(db *gorm.DB) models.UserRepository {
 	return &userRepository{db}
 }
 

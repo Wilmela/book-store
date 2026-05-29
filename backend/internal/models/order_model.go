@@ -33,3 +33,13 @@ type OrderBook struct {
 func (ob *OrderBook) TableName() string {
 	return "order_books"
 }
+
+type OrderRepository interface {
+	CreateOrder(order *Order) (uint, error)
+	GetOrderById(id uint) (*Order, error)
+	GetAllOrders() ([]Order, error)
+	UpdateOrder(order *Order) error
+	DeleteOrder(id uint) error
+	CreateOrderBook(uint, uint) error
+	GetOrdersForUser(uint) ([]Order, error)
+}

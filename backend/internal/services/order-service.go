@@ -2,14 +2,13 @@ package services
 
 import (
 	"github.com/manjurulhoque/book-store/backend/internal/models"
-	"github.com/manjurulhoque/book-store/backend/internal/repositories"
 )
 
 type OrderService struct {
-	orderRepo repositories.OrderRepository
+	orderRepo models.OrderRepository
 }
 
-func NewOrderService(repo repositories.OrderRepository) *OrderService {
+func NewOrderService(repo models.OrderRepository) *OrderService {
 	return &OrderService{orderRepo: repo}
 }
 
